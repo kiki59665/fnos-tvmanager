@@ -33,7 +33,7 @@ def read_app_version():
                             return v
         except Exception:
             pass
-    return "1.0.3"
+    return "1.0.4"
 
 
 VERSION = read_app_version()
@@ -316,7 +316,12 @@ def build_state():
         {"key": "watchdog", "label": "看门狗服务", "ok": guard and os.path.exists(TV_GUARD_SCRIPT)},
     ]
     display_ready = bool(conn["connected"] and xpid and kiosk)
-    if display_ready:
+    env_ready = all(c["ok"] for c in checks)
+    if not env_ready:
+        status_key = "not_ready"
+        status_title = "电视管家已安装，但底层环境未部署"
+        status_sub = "本应用只负责查看和控制；请先部署 tv-gui.sh、tv-guard.sh、看门狗服务和 Xorg 防黑屏配置。"
+    elif display_ready:
         status_key = "live"
         status_title = "电视画面正在运行"
         status_sub = "HDMI 已连接，画面和声音由飞牛自动输出。"
@@ -383,12 +388,16 @@ def do_action(payload):
     action = str(payload.get("action", "")).strip()
 
     if action in ("restart_tv", "start_tv"):
+        if not os.path.exists(TV_GUI_SCRIPT):
+            return False, "未检测到 /usr/local/bin/tv-gui.sh，请先部署底层的电视输出环境。"
         rc, out, err = run_cmd(["systemctl", "restart", "--no-block", "tv-gui.service"], timeout=5)
         if rc != 0:
             return False, "画面服务重启失败：%s" % (err or out or "未知错误")[:160]
         return True, "已发送「重新拉起画面」指令，看门狗会配合自愈。"
 
     if action == "restart_guard":
+        if not os.path.exists(TV_GUARD_SCRIPT):
+            return False, "未检测到 /usr/local/bin/tv-guard.sh，请先部署底层的电视输出环境。"
         rc, out, err = run_cmd(["systemctl", "restart", "--no-block", "tv-guard.service"], timeout=5)
         if rc != 0:
             return False, "看门狗重启失败：%s" % (err or out or "未知错误")[:160]
