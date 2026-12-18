@@ -1,5 +1,5 @@
 appname=tvmanager
-version=1.0.4
+version=1.1.0
 display_name=飞牛电视管家
 desc=飞牛HDMI电视输出管理：实时查看HDMI连接、画面服务和看门狗状态，一键恢复画面、查看日志，并可视化校正电视过扫描。
 platform=x86
@@ -12,4 +12,4 @@ desktop_applaunchname=tvmanager.Application
 service_port=18787
 checkport=false
 ctl_stop=true
-changelog=新增底层环境未部署检测：缺少 tv-gui/tv-guard/防黑屏配置时明确显示「环境未就绪」，相关操作给出提示。
+changelog=安装后自动部署整套电视环境：自动安装缺失依赖、写入电视脚本与 systemd 服务、配置 Xorg 防黑屏、HDMI 音频、Firefox 全屏配置；支持面板一键重新部署与实时部署日志。
