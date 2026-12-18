@@ -1,0 +1,15 @@
+# 构建产物与下载的二进制
+fnpack.exe
+assets/
+tvmanager/tvmanager.fpk
+tvmanager/ICON.PNG
+tvmanager/ICON_256.PNG
+tvmanager/app/ui/images/*.png
+tvmanager/wizard/
+
+# Python 缓存
+__pycache__/
+*.pyc
+
+# 本地图标源文件
+icons/

@@ -1,0 +1,15 @@
+appname=tvmanager
+version=1.0.3
+display_name=飞牛电视管家
+desc=飞牛HDMI电视输出管理：实时查看HDMI连接、画面服务和看门狗状态，一键恢复画面、查看日志，并可视化校正电视过扫描。
+platform=x86
+source=thirdparty
+category=system
+maintainer=Lyu
+distributor=Lyu
+desktop_uidir=ui
+desktop_applaunchname=tvmanager.Application
+service_port=18787
+checkport=false
+ctl_stop=true
+changelog=优化 HDMI 音频名称识别与端口显示，恢复原始画面改用标准单位矩阵。

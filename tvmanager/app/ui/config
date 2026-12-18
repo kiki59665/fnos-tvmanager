@@ -1,0 +1,13 @@
+{
+    ".url": {
+        "tvmanager.Application": {
+            "title": "飞牛电视管家",
+            "desc": "电视输出状态与过扫描管理",
+            "icon": "images/icon_{0}.png",
+            "type": "iframe",
+            "protocol": "http",
+            "url": "/cgi/ThirdParty/tvmanager/index.cgi/",
+            "allUsers": true
+        }
+    }
+}
