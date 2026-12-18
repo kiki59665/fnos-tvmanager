@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>飞牛电视管家</title>
+  <link rel="icon" type="image/png" href="images/icon_64.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-icon"><img src="images/icon_64.png" alt="飞牛电视管家"></div>
+        <div class="brand-text">
+          <h1>飞牛电视管家</h1>
+          <p>HDMI 直连 · 自动适配 · 5 秒自愈巡检</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <div id="connBadge" class="status-badge standby"><span class="dot"></span><span id="connBadgeText">连接中…</span></div>
+        <button id="refreshBtn" class="icon-btn" title="刷新状态" aria-label="刷新状态">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="dashboard">
+      <section class="hero-card" id="heroCard" data-status="standby">
+        <div class="hero-glow"></div>
+        <div class="hero-content">
+          <div class="hero-eyebrow"><span class="live-dot" id="heroDot"></span><span id="heroEyebrow">电视输出总览</span></div>
+          <h2 id="heroTitle">正在读取电视状态…</h2>
+          <p id="heroSub" class="hero-sub">正在连接飞牛电视管家服务</p>
+          <div class="hero-pills">
+            <div class="hero-pill" id="pillHdmi"><span class="pill-dot"></span><span>HDMI</span><b>--</b></div>
+            <div class="hero-pill" id="pillXorg"><span class="pill-dot"></span><span>画面服务</span><b>--</b></div>
+            <div class="hero-pill" id="pillKiosk"><span class="pill-dot"></span><span>全屏画面</span><b>--</b></div>
+            <div class="hero-pill" id="pillGuard"><span class="pill-dot"></span><span>看门狗</span><b>--</b></div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="tv-illustration">
+            <div class="tv-bezel">
+              <div class="tv-screen" id="tvScreen">
+                <div class="screen-grid"></div>
+                <div class="screen-content">
+                  <div class="screen-brand">
+                    <img src="images/icon_64.png" alt="">
+                    <span>LYU-fnnas</span>
+                  </div>
+                  <div class="screen-status" id="screenStatus">待机中</div>
+                  <div class="screen-sub" id="screenSub">等待电视连接</div>
+                </div>
+              </div>
+              <div class="tv-bottom"><span class="tv-led"></span><span>HDMI</span></div>
+            </div>
+            <div class="tv-stand"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card controls-card">
+        <div class="card-head">
+          <div>
+            <p class="card-kicker">CONTROL</p>
+            <h3>快捷操作</h3>
+          </div>
+        </div>
+        <div class="action-list">
+          <button class="action-btn primary" id="restartTvBtn">
+            <span class="action-icon">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8M12 18v3"/><path d="M9 11h6M12 8v6"/></svg>
+            </span>
+            <span class="action-text"><b>重新拉起画面</b><small>电视开机后立即重建画面</small></span>
+          </button>
+          <button class="action-btn" id="restartGuardBtn">
+            <span class="action-icon">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            </span>
+            <span class="action-text"><b>重启看门狗</b><small>恢复每 5 秒自愈巡检</small></span>
+          </button>
+          <button class="action-btn" id="openLogsBtn">
+            <span class="action-icon">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+            </span>
+            <span class="action-text"><b>查看运行日志</b><small>画面 / 看门狗 / 系统服务</small></span>
+          </button>
+        </div>
+        <div class="info-grid">
+          <div><span>输出分辨率</span><b id="infoResolution">--</b></div>
+          <div><span>HDMI 音频</span><b id="infoAudio">--</b></div>
+          <div><span>输出端口</span><b id="infoConnector">HDMI-1</b></div>
+          <div><span>自检时间</span><b id="infoTime">--</b></div>
+        </div>
+      </section>
+
+      <section class="card overscan-card">
+        <div class="card-head">
+          <div>
+            <p class="card-kicker">DISPLAY FIT</p>
+            <h3>画面过扫描校正</h3>
+          </div>
+          <span class="badge-soft" id="scaleBadge">100% 原始</span>
+        </div>
+        <div class="overscan-body">
+          <div class="overscan-controls">
+            <div class="control-label"><span>画面缩放</span><b id="scaleValue">100%</b></div>
+            <input type="range" id="scaleSlider" min="90" max="100" step="1" value="100" aria-label="画面缩放比例">
+            <div class="scale-ticks"><span>90% 缩小</span><span>100% 原始</span></div>
+            <p class="hint">优先在电视菜单选择「全屏 / 点对点 / Just Scan」。如果左右仍有溢出，再用这里小幅缩小，建议先试 96%~98%。</p>
+            <label class="switch-row">
+              <input type="checkbox" id="rgbToggle">
+              <span class="switch-ui"></span>
+              <span class="switch-text"><b>RGB Full 色彩</b><small>改善画面发灰；部分驱动不支持会自动忽略</small></span>
+            </label>
+            <div class="btn-row">
+              <button class="btn primary" id="applyScaleBtn">应用缩放</button>
+              <button class="btn ghost" id="resetScaleBtn">恢复原始</button>
+            </div>
+          </div>
+          <div class="preview-wrap">
+            <div class="preview-tv">
+              <div class="preview-screen">
+                <div class="preview-safe">
+                  <div class="preview-picture" id="previewPicture">
+                    <div class="preview-logo">fnOS</div>
+                    <div class="preview-title">LYU-fnnas</div>
+                    <div class="preview-sub">电视画面预览</div>
+                  </div>
+                </div>
+              </div>
+              <div class="preview-label">实时预览 · 当前 <b id="previewScaleText">100%</b></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card health-card">
+        <div class="card-head">
+          <div>
+            <p class="card-kicker">SELF-HEAL</p>
+            <h3>自愈与防黑屏</h3>
+          </div>
+          <span class="badge-soft good" id="healthBadge">巡检中</span>
+        </div>
+        <div class="health-list" id="healthList">
+          <div class="health-row"><span class="health-icon ok">✓</span><span class="health-text"><b>看门狗服务</b><small>正在读取状态…</small></span></div>
+        </div>
+        <div class="last-event">
+          <span>最近动态</span>
+          <p id="lastEvent">--</p>
+        </div>
+      </section>
+
+      <section class="card logs-card" id="logsCard">
+        <div class="logs-head" id="logsToggle">
+          <div>
+            <p class="card-kicker">LOGS</p>
+            <h3>运行日志</h3>
+          </div>
+          <div class="logs-tabs" id="logsTabs">
+            <button class="tab active" data-type="gui">画面</button>
+            <button class="tab" data-type="guard">看门狗</button>
+            <button class="tab" data-type="services">系统服务</button>
+            <button class="tab" data-type="app">管家</button>
+          </div>
+          <span class="chevron" id="logsChevron">⌄</span>
+        </div>
+        <div class="logs-body" id="logsBody">
+          <div class="logs-meta"><span id="logsUpdated">尚未加载</span><button class="mini-btn" id="reloadLogsBtn">刷新日志</button></div>
+          <pre id="logsContent">点击上方「运行日志」展开查看排查记录。</pre>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span>飞牛电视管家 <b id="appVersion">v1.0.0</b></span>
+      <span>所有数据仅在本机处理 · 电视关闭时显示未连接属正常待机</span>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
