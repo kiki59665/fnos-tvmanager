@@ -133,20 +133,20 @@
 
     const badge = $('connBadge');
     badge.className = 'status-badge ' + key;
-    const badgeText = { live: '运行中', starting: '正在拉起', standby: '电视待机' }[key] || '连接中';
+    const badgeText = { live: '运行中', starting: '正在拉起', standby: '电视待机', not_ready: '环境未就绪' }[key] || '连接中';
     $('connBadgeText').textContent = badgeText;
 
     const hero = $('heroCard');
     hero.dataset.status = key;
     $('heroTitle').textContent = tv.status_title || '电视输出状态';
     $('heroSub').textContent = tv.status_sub || '';
-    $('heroEyebrow').textContent = key === 'live' ? '电视画面正在运行' : (key === 'starting' ? '正在启动画面' : '电视输出待机');
+    $('heroEyebrow').textContent = key === 'live' ? '电视画面正在运行' : (key === 'starting' ? '正在启动画面' : (key === 'not_ready' ? '底层环境未部署' : '电视输出待机'));
 
     $('tvScreen').className = 'tv-screen';
-    $('screenStatus').textContent = key === 'live' ? '画面运行中' : (key === 'starting' ? '正在启动' : '待机中');
+    $('screenStatus').textContent = key === 'live' ? '画面运行中' : (key === 'starting' ? '正在启动' : (key === 'not_ready' ? '缺少底层环境' : '待机中'));
     $('screenSub').textContent = key === 'live'
       ? ((tv.resolution && tv.resolution !== '--') ? tv.resolution + ' · HDMI' : 'HDMI 直连输出')
-      : (key === 'starting' ? '看门狗正在自动拉起' : '等待电视开机并切到 HDMI');
+      : (key === 'starting' ? '看门狗正在自动拉起' : (key === 'not_ready' ? '请先部署 tv-gui / tv-guard' : '等待电视开机并切到 HDMI'));
 
     setPill('pillHdmi', !!tv.connected, tv.connected ? '已连接' : '未连接', false);
     setPill('pillXorg', !!tv.xorg, tv.xorg ? '运行中' : '未启动', false);
