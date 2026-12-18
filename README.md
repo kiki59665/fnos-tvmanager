@@ -5,7 +5,7 @@
 ## 下载安装包
 
 - **直接下载 FPK**：[Releases 最新版](https://github.com/kiki59665/fnos-tvmanager/releases/latest) → 下载 `tvmanager.fpk`
-- 当前版本：**v1.0.3**（未签名，手动安装时如提示缺少可信签名，选择继续安装即可）
+- 当前版本：**v1.0.4**（未签名，手动安装时如提示缺少可信签名，选择继续安装即可）
 
 ## 功能
 
@@ -21,12 +21,31 @@
 
 ## 安装
 
-1. 从 [Releases](https://github.com/kiki59665/fnos-tvmanager/releases/latest) 下载 `tvmanager.fpk`。
-2. 在飞牛「应用中心 → 手动安装」上传该安装包。
-3. 安装完成后，桌面/应用中心会出现「飞牛电视管家」图标，点击打开。
-4. 若覆盖安装后桌面入口没有刷新，可执行或重启 `trim_app_center.service`，或手动刷新桌面。
+1. 在飞牛「应用中心 → 手动安装」上传构建好的 `tvmanager.fpk`。
+2. 安装完成后，桌面/应用中心会出现「飞牛电视管家」图标，点击打开。
+3. 若覆盖安装后桌面入口没有刷新，可执行或重启 `trim_app_center.service`，或手动刷新桌面。
 
 > 安装包为本地调试用的未签名包，手动安装时会提示缺少可信签名，确认继续即可。
+
+## 常见问题：安装后显示「环境未就绪 / 电视脚本未检测到」
+
+飞牛电视管家只是一个**可视化管理面板**，不会自动安装底层的电视输出环境。如果你的飞牛 NAS 没有提前部署下面这些内容，界面就会显示「环境未就绪 / 画面服务未启动 / 看门狗已停止」：
+
+- `/usr/local/bin/tv-gui.sh`
+- `/usr/local/bin/tv-guard.sh`
+- `tv-gui.service`、`tv-guard.service`
+- `/etc/X11/xorg.conf.d/10-no-blank.conf`
+- Xorg + 全屏浏览器（Kiosk）电视桌面环境
+
+处理方式：先按「环境前提」在 NAS 上部署好底层电视输出环境，再回到电视管家查看；仅安装 FPK 不足以让 HDMI 自动出画面。也可以把下面的内容发给对方用于自查：
+
+```bash
+ls -l /usr/local/bin/tv-gui.sh /usr/local/bin/tv-guard.sh \
+      /etc/X11/xorg.conf.d/10-no-blank.conf
+systemctl status tv-gui.service tv-guard.service --no-pager
+```
+
+如果缺少这些文件或服务，点击「重新拉起画面」不会生效；请先完成底层环境部署。
 
 ## 环境前提
 
