@@ -1,5 +1,5 @@
 appname=tvmanager
-version=1.1.6
+version=1.1.8
 display_name=飞牛电视管家
 desc=飞牛HDMI电视输出管理：实时查看HDMI连接、画面服务和看门狗状态，一键恢复画面、查看日志，并可视化校正电视过扫描。
 platform=x86
@@ -12,4 +12,4 @@ desktop_applaunchname=tvmanager.Application
 service_port=18787
 checkport=false
 ctl_stop=true
-changelog=定位并修复闪屏根因：部署时彻底结束旧版浏览器守护进程，避免旧脚本残留并把 Firefox 持续重复拉起；防黑屏改为 120 秒兜底。
+changelog=移除悬浮圆球，恢复底部自动隐藏按钮条（桌面/后退/退全屏/退出）：平时隐藏，鼠标移到屏幕下沿自动滑出，离开后自动收起，不再遮挡和干扰鼠标操作。
